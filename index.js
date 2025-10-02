@@ -5,17 +5,19 @@ import bcrypt from "bcrypt";
 import session from "express-session";
 import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
+import env from "dotenv";
 
 const app = express();
 const port = 3000;
 const saltRounds = 10;
+env.config();
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static("public"));
 
 //session and passport setup
 app.use(session({
-  secret: "TOP SECRET",
+  secret: process.env.SESSION_SECRET ,
   resave: false,
   saveUninitialized: true,
   cookie: {maxAge: 1000 * 60 * 60 * 24} //1 day
